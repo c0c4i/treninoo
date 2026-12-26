@@ -3,7 +3,10 @@ import 'package:treninoo/model/Solution.dart';
 import 'package:treninoo/model/TrainInfo.dart';
 import 'package:treninoo/model/TrainSolution.dart';
 import 'package:treninoo/utils/core.dart';
+import 'package:treninoo/view/components/solutions/buy_ticket_intro.dart';
 import 'package:treninoo/view/components/solutions/solution_section.dart';
+import 'package:treninoo/view/pages/buy_ticket_page.dart';
+import 'package:treninoo/view/style/colors/grey.dart';
 import 'package:treninoo/view/style/colors/success.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
@@ -12,10 +15,14 @@ class SolutionCard extends StatelessWidget {
   final Solution solution;
   final Map<TrainSolution, TrainInfo> trainInfos;
 
+  /// Shows the "NUOVO" badge next to the price.
+  final bool isNew;
+
   const SolutionCard({
     Key? key,
     required this.solution,
     required this.trainInfos,
+    this.isNew = false,
   }) : super(key: key);
 
   String get totalDuration => durationToString(totalDurationDuration);
@@ -38,6 +45,37 @@ class SolutionCard extends StatelessWidget {
     }
 
     return totalDuration;
+  }
+
+  Widget price(BuildContext context) {
+    final color = solution.saleable ? Success.dark : Grey.dark;
+    final text = Text(
+      "da € ${solution.price!.toStringAsFixed(2)}",
+      style: Typo.subheaderHeavy.copyWith(color: color),
+    );
+
+    if (!solution.saleable || solution.buyUrl == null) {
+      return ExcludeSemantics(child: text);
+    }
+
+    return Semantics(
+      button: true,
+      label: "Acquista biglietto da ${solution.price!.toStringAsFixed(2)} euro",
+      excludeSemantics: true,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(kRadius),
+        onTap: () => Navigator.push(context, BuyTicketPage.route(solution)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (isNew) ...[NewBadge(), SizedBox(width: kPadding / 2)],
+            text,
+            SizedBox(width: kPadding / 4),
+            Icon(Icons.arrow_forward_rounded, size: 18, color: color),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -70,47 +108,37 @@ class SolutionCard extends StatelessWidget {
                 );
               },
             ),
-            Semantics(
-              label: "Totale viaggio $totalDurationSemantics.",
-              excludeSemantics: true,
-              child: Column(
+            Divider(thickness: 1, height: 1),
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                vertical: kPadding,
+                horizontal: kPadding,
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Divider(thickness: 1, height: 1),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical: kPadding,
-                      horizontal: kPadding,
-                    ),
+                  Semantics(
+                    label: "Totale viaggio $totalDurationSemantics.",
+                    excludeSemantics: true,
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: [
-                            Icon(
-                              Icons.access_time_rounded,
-                              size: 18,
-                              color: Theme.of(context).colorScheme.onSurface,
-                            ),
-                            SizedBox(width: kPadding / 2),
-                            Text(
-                              totalDuration,
-                              style: Typo.subheaderHeavy.copyWith(
-                                color: Theme.of(context).colorScheme.onSurface,
-                              ),
-                            ),
-                          ],
+                        Icon(
+                          Icons.access_time_rounded,
+                          size: 18,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
-                        Spacer(),
-                        if (solution.price != null)
-                          Text(
-                            "da € ${solution.price!.toStringAsFixed(2)}",
-                            style: Typo.subheaderHeavy.copyWith(
-                              color: Success.dark,
-                            ),
+                        SizedBox(width: kPadding / 2),
+                        Text(
+                          totalDuration,
+                          style: Typo.subheaderHeavy.copyWith(
+                            color: Theme.of(context).colorScheme.onSurface,
                           ),
+                        ),
                       ],
                     ),
                   ),
+                  Spacer(),
+                  if (solution.price != null) price(context),
                 ],
               ),
             ),

@@ -5,7 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:treninoo/bloc/recent_solutions/recent_solutions.dart';
 import 'package:treninoo/bloc/solutions/solutions.dart';
 import 'package:treninoo/model/SolutionsInfo.dart';
+import 'package:treninoo/utils/analytics.dart';
 import 'package:treninoo/view/components/appbar.dart';
+import 'package:treninoo/view/components/solutions/buy_ticket_intro.dart';
 import 'package:treninoo/view/components/solutions/solutions_header.dart';
 import 'package:treninoo/view/components/solutions/solutions_list.dart';
 import 'package:treninoo/view/components/train_exist/train_handler.dart';
@@ -34,6 +36,36 @@ class _SolutionsResultPageState extends State<SolutionsResultPage> {
   }
 
   SolutionsSuccess? solutionsSuccess;
+
+  // Checked once per search, on the first results with something to buy.
+  bool _introChecked = false;
+  bool _showBuyBanner = false;
+
+  Future<void> _introduceBuying(SolutionsSuccess state) async {
+    if (_introChecked) return;
+    if (!state.solutions.solutions.any((s) => s.saleable && s.buyUrl != null)) {
+      return;
+    }
+    _introChecked = true;
+    final step = await BuyTicketIntro.next();
+    if (!mounted) return;
+    switch (step) {
+      case BuyTicketIntroStep.sheet:
+        logEvent('buy_intro_sheet');
+        BuyTicketIntroSheet.show(context);
+      case BuyTicketIntroStep.banner:
+        logEvent('buy_intro_banner');
+        setState(() => _showBuyBanner = true);
+      case BuyTicketIntroStep.none:
+        break;
+    }
+  }
+
+  void _closeBuyBanner() {
+    logEvent('buy_intro_banner_closed');
+    setState(() => _showBuyBanner = false);
+    BuyTicketIntro.done();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -65,6 +97,7 @@ class _SolutionsResultPageState extends State<SolutionsResultPage> {
                       setState(() {
                         solutionsSuccess = state;
                       });
+                      _introduceBuying(state);
                     }
                   },
                   builder: (context, state) {
@@ -72,6 +105,10 @@ class _SolutionsResultPageState extends State<SolutionsResultPage> {
                       return SolutionsList(
                         solutions: solutionsSuccess!.solutions,
                         trainInfos: solutionsSuccess!.trainInfos,
+                        header: _showBuyBanner
+                            ? BuyTicketBanner(onClose: _closeBuyBanner)
+                            : null,
+                        badgeFirstBuyable: _showBuyBanner,
                         onLoadPreviousSolutions: () async {
                           context.read<SolutionsBloc>().add(
                                 SolutionsRequest(

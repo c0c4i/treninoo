@@ -17,7 +17,15 @@ class SolutionsList extends StatelessWidget {
     required this.trainInfos,
     required this.onLoadPreviousSolutions,
     required this.onLoadNextSolutions,
+    this.header,
+    this.badgeFirstBuyable = false,
   }) : super(key: key);
+
+  /// Shown above the first solution (the buy-ticket banner).
+  final Widget? header;
+
+  /// "NUOVO" badge on the first solution that can be bought.
+  final bool badgeFirstBuyable;
 
   final Solutions solutions;
   final Map<TrainSolution, TrainInfo> trainInfos;
@@ -95,11 +103,17 @@ class SolutionsList extends StatelessWidget {
           child: Padding(
             padding: EdgeInsets.symmetric(horizontal: kPadding),
             child: ListView.builder(
-              itemCount: solutions.solutions.length,
+              itemCount: solutions.solutions.length + (header != null ? 1 : 0),
               itemBuilder: (context, index) {
+                if (header != null) {
+                  if (index == 0) return header!;
+                  index--;
+                }
+                final solution = solutions.solutions[index];
                 return SolutionCard(
-                  solution: solutions.solutions[index],
+                  solution: solution,
                   trainInfos: trainInfos,
+                  isNew: badgeFirstBuyable && index == _firstBuyable,
                 );
               },
             ),
@@ -108,6 +122,9 @@ class SolutionsList extends StatelessWidget {
       ),
     );
   }
+
+  int get _firstBuyable => solutions.solutions
+      .indexWhere((s) => s.saleable && s.buyUrl != null);
 
   Widget pullIconBuilder(context, state, animation) {
     if (state.mode == IndicatorMode.drag) {
