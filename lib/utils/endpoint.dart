@@ -1,8 +1,9 @@
-const bool isProd = true;
+// Production unless overridden at build time:
+//   test API:      flutter run --dart-define=API_PREFIX=/test
+//   local backend: flutter run --dart-define=API_URL=http://localhost:3333 --dart-define=API_PREFIX=
 const String BASE_URL =
-    isProd ? "https://api.treninoo.it" : "https://api.treninoo.it";
-
-const String prefix = isProd ? '/v1' : '/test';
+    String.fromEnvironment('API_URL', defaultValue: 'https://api.treninoo.it');
+const String prefix = String.fromEnvironment('API_PREFIX', defaultValue: '/v1');
 
 class Endpoint {
   static const String AUTOCOMPLETE_VIAGGIOTRENO = '$prefix/autocomplete/';
