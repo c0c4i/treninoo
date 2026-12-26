@@ -1,3 +1,4 @@
+import 'package:treninoo/view/components/toast.dart';
 import 'dart:core';
 
 import 'package:flutter/material.dart';
@@ -60,11 +61,9 @@ class _SendFeedbackPageState extends State<SendFeedbackPage> {
                   }
 
                   if (state is SendFeedbackFailed) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text("Ops! Qualcosa è andato storto!"),
-                        duration: Duration(seconds: 2),
-                      ),
+                    TreninooToast.error(
+                      context,
+                      "Ops! Qualcosa è andato storto!",
                     );
                   }
                 },
