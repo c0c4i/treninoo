@@ -114,8 +114,12 @@ class SavedTrain extends Equatable {
     );
   }
 
+  // Lets copyWith tell "description not passed" from "description: null".
+  static const _keep = Object();
+
+  /// Pass `description: null` to remove the description.
   SavedTrain copyWith({
-    String? description,
+    Object? description = _keep,
     DateTime? departureDate,
   }) {
     return SavedTrain(
@@ -125,7 +129,9 @@ class SavedTrain extends Equatable {
       departureStationName: this.departureStationName,
       arrivalStationName: this.arrivalStationName,
       departureTime: this.departureTime,
-      description: description ?? this.description,
+      description: identical(description, _keep)
+          ? this.description
+          : description as String?,
       departureDate: departureDate ?? this.departureDate,
       arrivalTime: this.arrivalTime,
     );
