@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/pages/trenitalia_account_page.dart';
 import 'package:treninoo/view/components/buttons/menu/theme_picker.dart';
 import 'package:treninoo/view/components/header.dart';
 import 'package:treninoo/view/style/theme.dart';
@@ -36,6 +37,14 @@ class _SettingsState extends State<Settings> {
                 title: "Schermata iniziale",
                 description: "Seleziona la schermata di avvio",
                 onPressed: () => SelectStartPageDialog.show(context: context),
+              ),
+              SizedBox(height: kPadding),
+              MenuButtonClick(
+                title: "Account Trenitalia",
+                description:
+                    "Gestisci l'accesso salvato per l'acquisto dei biglietti",
+                onPressed: () =>
+                    Navigator.push(context, TrenitaliaAccountPage.route()),
               ),
               SizedBox(height: kPadding),
               MenuButtonClick(

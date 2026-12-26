@@ -12,12 +12,14 @@ class MenuButtonSwitch extends StatelessWidget {
     required this.description,
     required this.value,
     required this.onChanged,
+    this.padding = const EdgeInsets.all(kPadding),
   }) : super(key: key);
 
   final String title;
   final String description;
   final bool value;
   final void Function(bool) onChanged;
+  final EdgeInsets padding;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,7 @@ class MenuButtonSwitch extends StatelessWidget {
       ),
       margin: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.all(kPadding),
+        padding: padding,
         child: Row(
           children: [
             Expanded(
