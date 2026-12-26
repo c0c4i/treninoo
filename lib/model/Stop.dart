@@ -105,10 +105,6 @@ class Stop extends Equatable {
       return predicted.format(context);
     }
 
-    if (planned != null) {
-      return planned.format(context);
-    }
-
     return emptyTime;
   }
 

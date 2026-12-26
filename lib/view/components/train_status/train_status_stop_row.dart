@@ -31,9 +31,7 @@ class _TrainStatusStopRowState extends State<TrainStatusStopRow> {
   get arrivalColor {
     if (widget.stop.confirmed || widget.stop.currentStation) return null;
 
-    if (widget.stop.actualArrivalTime == null &&
-        widget.stop.plannedArrivalTime == null &&
-        widget.stop.predictedArrivalTime == null) return null;
+    if (widget.stop.actualArrivalTime != null) return;
 
     if (widget.predicted) return predictedColor;
 
