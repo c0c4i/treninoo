@@ -3,6 +3,8 @@ import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:treninoo/bloc/train_status/trainstatus.dart';
+import 'package:treninoo/exceptions/more_than_one.dart';
+import 'package:treninoo/exceptions/no_station.dart';
 import 'package:treninoo/repository/train.dart';
 
 class TrainStatusBloc extends Bloc<TrainStatusEvent, TrainStatusState> {
@@ -29,7 +31,22 @@ class TrainStatusBloc extends Bloc<TrainStatusEvent, TrainStatusState> {
         FirebaseCrashlytics.instance.recordError(exception, stackTrace);
       }
 
-      emit(TrainStatusFailed());
+      emit(TrainStatusFailed(_failureOf(exception)));
     }
+  }
+
+  static TrainStatusFailure _failureOf(Object exception) {
+    if (exception is NoStationsException || exception is MoreThanOneException) {
+      return TrainStatusFailure.notFound;
+    }
+    if (exception is! DioException) return TrainStatusFailure.server;
+    if (exception.response?.statusCode == 404) {
+      return TrainStatusFailure.notFound;
+    }
+    // The native adapter reports a missing connection as `unknown`, like an
+    // unreadable answer.
+    return exception.response == null && exception.error is! FormatException
+        ? TrainStatusFailure.offline
+        : TrainStatusFailure.server;
   }
 }

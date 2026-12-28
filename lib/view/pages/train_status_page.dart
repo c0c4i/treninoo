@@ -13,6 +13,7 @@ import 'package:treninoo/view/components/train_status/train_status_appbar.dart';
 import 'package:treninoo/view/components/train_status/train_status_details.dart';
 import 'package:treninoo/view/components/train_status/train_status_info_alert.dart';
 import 'package:treninoo/view/components/train_status/train_status_not_found.dart';
+import 'package:treninoo/view/components/train_status/train_status_stale_bar.dart';
 import 'package:treninoo/view/components/train_status/train_status_stop_list.dart';
 import 'package:treninoo/view/components/train_status/train_status_stops_header.dart';
 import 'package:treninoo/view/components/train_status/train_status_suppressed.dart';
@@ -35,14 +36,33 @@ class _TrainStatusPageState extends State<TrainStatusPage> {
 
   Timer? timer;
 
+  /// When [trainInfo] arrived.
+  TimeOfDay? _updatedAt;
+
+  // Failures since the last good answer, and the latest reason.
+  int _failures = 0;
+  TrainStatusFailure? _failure;
+
+  /// The user asked for this refresh: a failure is shown right away.
+  bool _manual = false;
+
+  /// A single automatic refresh can fail without a word, the next one is 10
+  /// seconds away.
+  bool _stale = false;
+
   @override
   void initState() {
-    timer = Timer.periodic(
-        Duration(seconds: 10),
-        (Timer t) => context.read<TrainStatusBloc>().add(
-              TrainStatusRequest(savedTrain: widget.savedTrain),
-            ));
+    timer = Timer.periodic(Duration(seconds: 10), (_) => _request());
     super.initState();
+  }
+
+  void _request() => context
+      .read<TrainStatusBloc>()
+      .add(TrainStatusRequest(savedTrain: widget.savedTrain));
+
+  void _retry() {
+    setState(() => _manual = true);
+    _request();
   }
 
   @override
@@ -59,6 +79,12 @@ class _TrainStatusPageState extends State<TrainStatusPage> {
           listener: (context, state) {
             if (state is TrainStatusSuccess) {
               setState(() {
+                _updatedAt = TimeOfDay.now();
+                _failures = 0;
+                _failure = null;
+                _manual = false;
+                _stale = false;
+
                 if (trainInfo == null) {
                   trainInfo = state.trainInfo;
                   return;
@@ -73,6 +99,14 @@ class _TrainStatusPageState extends State<TrainStatusPage> {
                 trainInfo = state.trainInfo;
               });
             }
+            if (state is TrainStatusFailed) {
+              setState(() {
+                _failures++;
+                _failure = state.failure;
+                _stale = _stale || _manual || _failures >= 2;
+                _manual = false;
+              });
+            }
           },
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: kPadding),
@@ -84,12 +118,9 @@ class _TrainStatusPageState extends State<TrainStatusPage> {
                   child: BlocBuilder<TrainStatusBloc, TrainStatusState>(
                     builder: (context, state) {
                       if (state is TrainStatusInitial) {
-                        context.read<TrainStatusBloc>().add(
-                            TrainStatusRequest(savedTrain: widget.savedTrain));
+                        _request();
                       }
-                      if ((state is TrainStatusSuccess ||
-                              state is TrainStatusLoading) &&
-                          trainInfo != null)
+                      if (trainInfo != null)
                         return Column(
                           children: [
                             TrainInfoDetails(
@@ -115,27 +146,45 @@ class _TrainStatusPageState extends State<TrainStatusPage> {
                             ),
                             SizedBox(height: 8),
                             Expanded(
-                              child: RefreshIndicator(
-                                onRefresh: () async {
-                                  context.read<TrainStatusBloc>().add(
-                                        TrainStatusRequest(
-                                            savedTrain: widget.savedTrain),
-                                      );
+                              child: Stack(
+                                children: [
+                                  RefreshIndicator(
+                                    onRefresh: () async {
+                                      _retry();
 
-                                  await context
-                                      .read<TrainStatusBloc>()
-                                      .stream
-                                      .firstWhere(
-                                        (e) => e is! TrainStatusLoading,
-                                        orElse: () => TrainStatusInitial(),
-                                      );
-                                },
-                                child: TrainStatusStopList(
-                                  stops: trainInfo?.stops,
-                                  currentStop: trainInfo?.lastPositionRegister,
-                                  delay: trainInfo!.delay!,
-                                  isDeparted: trainInfo!.isDeparted,
-                                ),
+                                      await context
+                                          .read<TrainStatusBloc>()
+                                          .stream
+                                          .firstWhere(
+                                            (e) => e is! TrainStatusLoading,
+                                            orElse: () => TrainStatusInitial(),
+                                          );
+                                    },
+                                    child: TrainStatusStopList(
+                                      stops: trainInfo?.stops,
+                                      currentStop:
+                                          trainInfo?.lastPositionRegister,
+                                      delay: trainInfo!.delay!,
+                                      isDeparted: trainInfo!.isDeparted,
+                                      bottomPadding: _stale
+                                          ? TrainStatusStaleBar.spaceOf(context)
+                                          : 0,
+                                    ),
+                                  ),
+                                  if (_stale)
+                                    Positioned(
+                                      left: 0,
+                                      right: 0,
+                                      bottom: 8,
+                                      child: TrainStatusStaleBar(
+                                        offline: _failure ==
+                                            TrainStatusFailure.offline,
+                                        updatedAt: _updatedAt!,
+                                        retrying: _manual,
+                                        onRetry: _retry,
+                                      ),
+                                    ),
+                                ],
                               ),
                             ),
                             // PredictedArrivalAlert(
@@ -151,7 +200,8 @@ class _TrainStatusPageState extends State<TrainStatusPage> {
                           ],
                         );
 
-                      if (state is TrainStatusLoading)
+                      // Automatic refreshes keep the error page as it is.
+                      if (_failure == null || _manual)
                         return Container(
                           height: MediaQuery.of(context).size.height * 0.7,
                           child: Center(
@@ -159,11 +209,10 @@ class _TrainStatusPageState extends State<TrainStatusPage> {
                           ),
                         );
 
-                      if (state is TrainStatusFailed)
-                        return TrainStatusNotFound(
-                          savedTrain: widget.savedTrain,
-                        );
-                      return Container();
+                      return TrainStatusNotFound(
+                        failure: _failure!,
+                        onRetry: _retry,
+                      );
                     },
                   ),
                 ),

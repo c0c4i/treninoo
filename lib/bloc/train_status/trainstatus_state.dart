@@ -19,4 +19,21 @@ class TrainStatusSuccess extends TrainStatusState {
   List<Object> get props => [trainInfo];
 }
 
-class TrainStatusFailed extends TrainStatusState {}
+enum TrainStatusFailure {
+  notFound,
+
+  /// The request never got an answer: usually no connection.
+  offline,
+
+  /// The server answered with an error, or with something unreadable.
+  server,
+}
+
+class TrainStatusFailed extends TrainStatusState {
+  final TrainStatusFailure failure;
+
+  TrainStatusFailed(this.failure);
+
+  @override
+  List<Object> get props => [failure];
+}
