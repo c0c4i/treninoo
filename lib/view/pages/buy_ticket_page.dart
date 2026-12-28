@@ -10,12 +10,14 @@ import 'package:treninoo/model/Solution.dart';
 import 'package:treninoo/utils/analytics.dart';
 import 'package:treninoo/utils/apple_wallet.dart';
 import 'package:treninoo/utils/external_link.dart';
+import 'package:treninoo/utils/ticket_pdf.dart';
 import 'package:treninoo/utils/trenitalia_credentials.dart';
 import 'package:treninoo/view/components/appbar.dart';
 import 'package:treninoo/view/components/buttons/action_button.dart';
 import 'package:treninoo/view/components/dialog/trenitalia_login.dart';
 import 'package:treninoo/view/components/solutions/buy_ticket_intro.dart';
 import 'package:treninoo/view/components/toast.dart';
+import 'package:treninoo/view/pages/tickets_page.dart';
 import 'package:treninoo/view/components/solutions/solution_section.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
@@ -147,6 +149,8 @@ $_loginButtonJs'''
   });
   setInterval(function () {
     var u = field('username'), p = field('password');
+    // No automatic capital first letter while typing the username.
+    if (u) u.autocapitalize = 'none';
     // lefrecce keeps the login dialog in the DOM while hidden: only a visible
     // form counts as open.
     var offer = !visible(p) && !!loginButton();
@@ -238,36 +242,59 @@ $_loginButtonJs'''
   }
 })''';
 
-// "Add to Apple Wallet": lefrecce fetches the passes, wraps them in a blob:
-// URL and clicks a temporary <a download>. WKWebView has no downloads, so it
-// navigates to the blob and shows the zip as text. This catches that click
-// for pass files and posts the bytes (a data: URL) to the app instead; other
-// downloads go through untouched. The name comes from Content-Disposition,
-// sometimes still quoted.
-const _walletDownloadScript = r'''
-(function (token) {
+// Ticket PDFs and "Add to Apple Wallet": lefrecce fetches the files, wraps
+// them in blob: URLs and clicks a temporary <a download> for each. WebViews
+// have no downloads: WKWebView navigates to the blob instead (a round trip's
+// second PDF replaces the first, and passes show as text). This catches those
+// clicks and posts the bytes (data: URLs) to the app; other downloads go
+// through untouched. The name comes from Content-Disposition, sometimes still
+// quoted. PDFs clicked together are sent together, for a single tickets page.
+// `passes` is off on Android, which has no Apple Wallet.
+// ponytail: waits 500ms for the next PDF; one arriving later opens its own page.
+const _downloadScript = r'''
+(function (token, passes) {
   if (location.protocol !== 'https:' || location.hostname !== 'www.lefrecce.it') return;
-  if (window.__treninooWallet) return;
-  window.__treninooWallet = true;
+  if (window.__treninooDownload) return;
+  window.__treninooDownload = true;
+  var read = function (href) {
+    return fetch(href)
+      .then(function (r) { return r.blob(); })
+      .then(function (blob) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function () { resolve(reader.result); };
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+      });
+  };
+  var deliver = function (type, files) {
+    var send = function (m) {
+      m.t = token;
+      m.type = type;
+      TreninooDownload.postMessage(JSON.stringify(m));
+    };
+    Promise.all(files).then(
+      function (data) { send({ data: data }); },
+      function () { send({ error: 'read' }); }
+    );
+  };
+  var pdfs = [], timer = null;
   var click = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () {
     var name = (this.download || '').replace(/"/g, '');
-    if (this.href.indexOf('blob:') !== 0 || !/\.(pkpass|pkpasses|zip)$/i.test(name)) {
+    var pdf = /\.pdf$/i.test(name);
+    var pass = passes && /\.(pkpass|pkpasses|zip)$/i.test(name);
+    if (this.href.indexOf('blob:') !== 0 || !(pdf || pass)) {
       return click.apply(this, arguments);
     }
-    var send = function (m) {
-      m.t = token;
-      TreninooWallet.postMessage(JSON.stringify(m));
-    };
-    fetch(this.href)
-      .then(function (r) { return r.blob(); })
-      .then(function (blob) {
-        var reader = new FileReader();
-        reader.onload = function () { send({ data: reader.result }); };
-        reader.onerror = function () { send({ error: 'read' }); };
-        reader.readAsDataURL(blob);
-      })
-      .catch(function () { send({ error: 'fetch' }); });
+    if (pass) return deliver('pass', [read(this.href)]);
+    pdfs.push(read(this.href));
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      deliver('pdf', pdfs);
+      pdfs = [];
+    }, 500);
   };
 })''';
 
@@ -353,6 +380,19 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
   void _trace(String event) {
     _log(event);
     FirebaseCrashlytics.instance.log('BuyTicket +${_elapsed}s $event');
+  }
+
+  String? _purchase;
+
+  // After payment lefrecce lands on #/thank-you/<purchase id>. Counted once
+  // per purchase; the id stays here, never in analytics.
+  void _checkPurchase(String? url) {
+    if (url == null || !_isLefrecce(url)) return;
+    final page = Uri.parse(url).fragment;
+    if (!page.startsWith('/thank-you/') || page == _purchase) return;
+    _purchase = page;
+    _trace('purchase completed');
+    logEvent('buy_success');
   }
 
   // Once per reason per page, so a stuck page doesn't flood Crashlytics.
@@ -516,7 +556,7 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
         uri.host == 'www.lefrecce.it';
   }
 
-  Future<void> _onWalletMessage(JavaScriptMessage message) async {
+  Future<void> _onDownloadMessage(JavaScriptMessage message) async {
     final Object? m;
     try {
       m = jsonDecode(message.message);
@@ -525,11 +565,37 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
     }
     if (m is! Map || m['t'] != _loginToken) return;
     if (!_isLefrecce(await _controller.currentUrl())) return;
+    if (m['type'] == 'pdf') {
+      _openPdfs(m);
+    } else {
+      await _addToWallet(m);
+    }
+  }
+
+  void _openPdfs(Map m) {
+    try {
+      if (m['error'] != null) throw StateError('pdf-js-${m['error']}');
+      final pdfs = TicketPdf.decode(m['data']);
+      _trace('pdf: ${pdfs.length} tickets');
+      if (!mounted) return;
+      Navigator.push(context, TicketsPage.route(pdfs));
+    } catch (e, s) {
+      _reportProblem('pdf-failed', e, s);
+      if (mounted) {
+        TreninooToast.error(context, 'Impossibile aprire i biglietti');
+      }
+    }
+  }
+
+  Future<void> _addToWallet(Map m) async {
     try {
       final data = m['data'];
-      if (data is! String) throw StateError('wallet-js-${m['error']}');
+      if (data is! List || data.isEmpty) {
+        throw StateError('wallet-js-${m['error']}');
+      }
       // data:<type>;base64,<bytes>
-      final bytes = base64Decode(data.substring(data.indexOf(',') + 1));
+      final url = data.first as String;
+      final bytes = base64Decode(url.substring(url.indexOf(',') + 1));
       final passes = AppleWallet.passesIn(bytes);
       if (passes.isEmpty) throw StateError('wallet-no-passes');
       _trace('wallet: ${passes.length} passes');
@@ -747,10 +813,14 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
           );
         },
       )
-      ..addJavaScriptChannel('TreninooLogin',
-          onMessageReceived: _onLoginMessage)
-      ..addJavaScriptChannel('TreninooWallet',
-          onMessageReceived: _onWalletMessage)
+      ..addJavaScriptChannel(
+        'TreninooLogin',
+        onMessageReceived: _onLoginMessage,
+      )
+      ..addJavaScriptChannel(
+        'TreninooDownload',
+        onMessageReceived: _onDownloadMessage,
+      )
       ..setOnConsoleMessage(
         (m) => _log('console.${m.level.name}: ${m.message}'),
       )
@@ -788,6 +858,7 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
           onUrlChange: (change) async {
             final current = change.url;
             _log('url change: $current');
+            _checkPurchase(current);
             if (_switchedToMobile || current == null) return;
             if (!current.contains('#/search-results')) return;
             _switchedToMobile = true;
@@ -807,11 +878,11 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
                 'login-watcher-inject-failed',
                 '$_loginWatcherScript(${jsonEncode(_loginToken)})',
               );
-              if (defaultTargetPlatform == TargetPlatform.iOS)
-                _runScript(
-                  'wallet-inject-failed',
-                  '$_walletDownloadScript(${jsonEncode(_loginToken)})',
-                );
+              _runScript(
+                'download-inject-failed',
+                '$_downloadScript(${jsonEncode(_loginToken)}, '
+                    '${defaultTargetPlatform == TargetPlatform.iOS})',
+              );
             }
             // Ignore the desktop load; wait for the mobile reload.
             if (!_switchedToMobile) return;
