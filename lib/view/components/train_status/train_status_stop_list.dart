@@ -12,12 +12,16 @@ class TrainStatusStopList extends StatefulWidget {
     this.currentStop,
     required this.delay,
     this.isDeparted = false,
+    this.bottomPadding = 0,
   }) : super(key: key);
 
   final List<Stop>? stops;
   final String? currentStop;
   final int delay;
   final bool isDeparted;
+
+  /// Room to scroll the last stop above something floating over the list.
+  final double bottomPadding;
 
   @override
   State<TrainStatusStopList> createState() => _TrainStatusStopListState();
@@ -27,6 +31,7 @@ class _TrainStatusStopListState extends State<TrainStatusStopList> {
   @override
   Widget build(BuildContext context) {
     return Timeline.tileBuilder(
+      padding: EdgeInsets.only(bottom: widget.bottomPadding),
       theme: TimelineThemeData(
         nodePosition: 0,
         nodeItemOverlap: true,
