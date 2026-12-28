@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:treninoo/bloc/train_status/trainstatus.dart';
 import 'package:treninoo/model/SavedTrain.dart';
 import 'package:treninoo/view/components/buttons/action_button.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
 import 'package:treninoo/view/style/typography.dart';
+import 'package:treninoo/view/style/theme.dart';
 
 class TrainStatusNotFound extends StatelessWidget {
   final SavedTrain savedTrain;
@@ -21,7 +22,11 @@ class TrainStatusNotFound extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Image(
-            image: AssetImage('assets/train_not_found.png'),
+            image: AssetImage(
+              AppTheme.isDarkMode(context)
+                  ? 'assets/train_not_found_dark.png'
+                  : 'assets/train_not_found.png',
+            ),
             height: 140,
           ),
           SizedBox(height: 32),
@@ -34,7 +39,8 @@ class TrainStatusNotFound extends StatelessWidget {
             width: 200,
             child: Text(
               "Lo stato di questo treno non è ancora disponibile",
-              style: Typo.subheaderLight.copyWith(color: Grey.dark),
+              style:
+                  Typo.subheaderLight.copyWith(color: context.colors.textMuted),
               textAlign: TextAlign.center,
             ),
           ),
@@ -47,7 +53,7 @@ class TrainStatusNotFound extends StatelessWidget {
                   .read<TrainStatusBloc>()
                   .add(TrainStatusRequest(savedTrain: savedTrain));
             },
-          )
+          ),
         ],
       ),
     );

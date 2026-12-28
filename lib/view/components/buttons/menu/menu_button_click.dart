@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/typography.dart';
 
 class MenuButtonClick extends StatelessWidget {
@@ -44,7 +44,7 @@ class MenuButtonClick extends StatelessWidget {
               Text(
                 description,
                 style: Typo.bodyLight.copyWith(
-                  color: Grey.dark,
+                  color: context.colors.textMuted,
                 ),
               ),
             ],

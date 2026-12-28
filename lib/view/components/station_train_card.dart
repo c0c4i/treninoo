@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:treninoo/model/SavedTrain.dart';
 import 'package:treninoo/model/StationTrain.dart';
@@ -6,7 +7,6 @@ import 'package:treninoo/view/components/canceled_overlay.dart';
 import 'package:treninoo/view/components/rail_chip.dart';
 import 'package:treninoo/view/components/solutions/delay_chip.dart';
 import 'package:treninoo/view/components/solutions/not_departed_chip.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/colors/warning.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
@@ -90,7 +90,7 @@ class StationTrainCard extends StatelessWidget {
                           Text(
                             title,
                             style: Typo.subheaderHeavy.copyWith(
-                              color: Primary.normal,
+                              color: context.colors.brandText,
                             ),
                           ),
                           if (!stationTrain.hasDelay)
@@ -176,7 +176,7 @@ class TextWithIcon extends StatelessWidget {
               color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
-        )
+        ),
       ],
     );
   }

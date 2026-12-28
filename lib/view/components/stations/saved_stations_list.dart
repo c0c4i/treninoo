@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:treninoo/bloc/stations/stations.dart';
 import 'package:treninoo/model/Station.dart';
 import 'package:treninoo/view/components/beautiful_card.dart';
 import 'package:treninoo/view/components/stations/station_card.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
 import 'package:treninoo/view/style/typography.dart';
 
 class SavedStationsList extends StatefulWidget {
@@ -41,7 +41,7 @@ class _SavedStationsListState extends State<SavedStationsList> {
                 Text(
                   "Stazioni preferite e recenti",
                   style: Typo.bodyHeavy.copyWith(
-                    color: Grey.dark,
+                    color: context.colors.textMuted,
                   ),
                 ),
                 SizedBox(height: 8),

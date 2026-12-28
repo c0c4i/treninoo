@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/theme.dart';
 
 class BeautifulCard extends StatelessWidget {
@@ -19,7 +19,7 @@ class BeautifulCard extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(kRadius),
         side: BorderSide(
-          color: Grey.light,
+          color: context.colors.outlineSoft,
           width: 1,
         ),
       ),

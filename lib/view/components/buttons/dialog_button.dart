@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -34,7 +33,7 @@ class DialogButton extends StatelessWidget {
           ),
           style: TextButton.styleFrom(
             foregroundColor: Colors.white,
-            backgroundColor: color ?? Primary.normal,
+            backgroundColor: color ?? kPrimaryColor,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(kRadius),
             ),

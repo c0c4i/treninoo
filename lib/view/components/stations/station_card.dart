@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/model/Station.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -65,7 +65,7 @@ class StationCard extends StatelessWidget {
                         ? Icons.favorite_rounded
                         : Icons.favorite_border_rounded,
                     color: isFavourite
-                        ? Primary.normal
+                        ? context.colors.brandText
                         : Theme.of(context).iconTheme.color,
                   ),
                 ),

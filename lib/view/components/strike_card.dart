@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:intl/intl.dart';
 import 'package:treninoo/model/Strike.dart';
 import 'package:treninoo/view/components/beautiful_card.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -20,13 +20,13 @@ class StrikeCard extends StatelessWidget {
     return '${DateFormat('dd/MM/yyyy').format(strike.startDate!)} - ${DateFormat('dd/MM/yyyy').format(strike.endDate!)}';
   }
 
-  Color get locationColor {
-    if (strike.where == null) return Grey.dark;
+  Color locationColor(BuildContext context) {
+    if (strike.where == null) return context.colors.textMuted;
     if (strike.where!.toLowerCase().contains('nazionale')) {
-      return Color(0xFF008AD8);
+      return context.colors.trainBlue;
     }
 
-    return Color(0xFF3DAE2B);
+    return context.colors.trainGreen;
   }
 
   @override
@@ -50,12 +50,13 @@ class StrikeCard extends StatelessWidget {
                     Text(
                       date ?? '',
                       style: Typo.bodyHeavy.copyWith(
-                        color: Theme.of(context).colorScheme.primary,
+                        color: context.colors.brandText,
                       ),
                     ),
                     Text(
                       strike.where?.toUpperCase() ?? '',
-                      style: Typo.bodyHeavy.copyWith(color: locationColor),
+                      style: Typo.bodyHeavy
+                          .copyWith(color: locationColor(context)),
                     ),
                   ],
                 ),
@@ -67,7 +68,7 @@ class StrikeCard extends StatelessWidget {
               const SizedBox(height: kPadding / 2),
               Text(
                 strike.description?.toString() ?? '',
-                style: Typo.bodyHeavy.copyWith(color: Grey.dark),
+                style: Typo.bodyHeavy.copyWith(color: context.colors.textMuted),
               ),
             ],
           ),

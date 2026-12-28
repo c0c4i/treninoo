@@ -14,7 +14,6 @@ class DelayChip extends StatelessWidget {
   final bool isCancelled;
 
   String? get delayTitle => DelayUtils.title(delay, isCancelled);
-  Color get delayColor => DelayUtils.color(delay, isCancelled);
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +25,11 @@ class DelayChip extends StatelessWidget {
           vertical: 2,
         ),
         decoration: BoxDecoration(
-          color: delayColor,
+          color: DelayUtils.color(
+            delay,
+            AppTheme.isDarkMode(context),
+            isCancelled,
+          ),
           borderRadius: BorderRadius.circular(4),
         ),
         child: Text(

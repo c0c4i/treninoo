@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -28,7 +27,7 @@ class MenuButtonSwitch extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16), // if you need this
         side: BorderSide(
-          color: Grey.light,
+          color: context.colors.outlineSoft,
           width: 1,
         ),
       ),
@@ -48,7 +47,7 @@ class MenuButtonSwitch extends StatelessWidget {
                   Text(
                     description,
                     style: Typo.bodyLight.copyWith(
-                      color: Grey.dark,
+                      color: context.colors.textMuted,
                     ),
                   ),
                 ],
@@ -57,7 +56,7 @@ class MenuButtonSwitch extends StatelessWidget {
             CupertinoSwitch(
               value: value,
               onChanged: onChanged,
-              activeTrackColor: Primary.normal,
+              activeTrackColor: kPrimaryColor,
             ),
           ],
         ),

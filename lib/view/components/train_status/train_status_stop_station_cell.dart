@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/model/Station.dart';
 import 'package:treninoo/view/router/routes_names.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -18,9 +17,10 @@ class TrainStatusStopStationCell extends StatelessWidget {
   final bool current;
   final bool suppressed;
 
-  get textColor {
-    if (suppressed) return Grey.darker;
-    if (current) return Primary.normal;
+  Color? textColor(BuildContext context) {
+    if (suppressed) return context.colors.textSubtle;
+    if (current) return context.colors.brandText;
+    return null;
   }
 
   @override
@@ -32,14 +32,17 @@ class TrainStatusStopStationCell extends StatelessWidget {
         highlightColor: Colors.transparent,
         onTap: !suppressed
             ? () {
-                Navigator.pushNamed(context, RoutesNames.station,
-                    arguments: station);
+                Navigator.pushNamed(
+                  context,
+                  RoutesNames.station,
+                  arguments: station,
+                );
               }
             : null,
         child: Text(
           station.stationName,
           style: Typo.subheaderLight.copyWith(
-            color: textColor,
+            color: textColor(context),
             decoration: suppressed ? TextDecoration.lineThrough : null,
             decorationThickness: 2,
           ),

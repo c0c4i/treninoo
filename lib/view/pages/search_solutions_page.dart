@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/model/SavedSolutionsInfo.dart';
 
 import 'package:treninoo/model/SolutionsInfo.dart';
@@ -17,8 +18,6 @@ import 'package:treninoo/model/Station.dart';
 import 'package:treninoo/utils/core.dart';
 import 'package:treninoo/view/components/recent_solutions/recent_solutions_list.dart';
 import 'package:treninoo/view/router/routes_names.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 
 class SearchSolutionsPage extends StatefulWidget {
@@ -183,7 +182,7 @@ class _SearchSolutionsPageState extends State<SearchSolutionsPage> {
                               label: "Scambia stazioni",
                               child: Icon(
                                 Icons.swap_vert_rounded,
-                                color: Primary.normal,
+                                color: context.colors.brandText,
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
@@ -196,7 +195,7 @@ class _SearchSolutionsPageState extends State<SearchSolutionsPage> {
                               padding: EdgeInsets.zero,
                             ),
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ),
@@ -236,7 +235,7 @@ class _SearchSolutionsPageState extends State<SearchSolutionsPage> {
                                 child: VerticalDivider(
                                   width: 2,
                                   thickness: 1,
-                                  color: Grey.normal,
+                                  color: context.colors.divider,
                                 ),
                               ),
                               DirectTrainsSwitch(
@@ -246,7 +245,7 @@ class _SearchSolutionsPageState extends State<SearchSolutionsPage> {
                                     noChanges = value;
                                   });
                                 },
-                              )
+                              ),
                             ],
                           ),
                         ),

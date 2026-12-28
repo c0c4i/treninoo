@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/theme.dart';
 
 class ActionTextButton extends StatelessWidget {
@@ -32,7 +32,7 @@ class ActionTextButton extends StatelessWidget {
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
         ),
         style: TextButton.styleFrom(
-          foregroundColor: Grey.dark,
+          foregroundColor: context.colors.textMuted,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(kRadius),
           ),

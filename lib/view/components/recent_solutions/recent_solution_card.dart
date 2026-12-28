@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/model/SavedSolutionsInfo.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -63,7 +62,7 @@ class RecentSolutionCard extends StatelessWidget {
           child: VerticalDivider(
             width: 2,
             thickness: 1,
-            color: Grey.normal,
+            color: context.colors.divider,
           ),
         ),
         Semantics(
@@ -84,7 +83,7 @@ class RecentSolutionCard extends StatelessWidget {
               ),
               child: Icon(
                 Icons.search,
-                color: Primary.normal,
+                color: context.colors.brandText,
                 size: 20,
               ),
             ),

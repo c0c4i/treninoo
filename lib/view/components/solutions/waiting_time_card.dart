@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -15,7 +15,7 @@ class WaitingTimeCard extends StatelessWidget {
         horizontal: kPadding,
       ),
       decoration: BoxDecoration(
-        color: AppTheme.isDarkMode(context) ? Grey.lightest1 : Grey.lighter,
+        color: context.colors.chip,
         borderRadius: BorderRadius.circular(kRadius / 2),
       ),
       child: Padding(
@@ -28,7 +28,7 @@ class WaitingTimeCard extends StatelessWidget {
           children: [
             Icon(
               Icons.swap_horiz_rounded,
-              color: AppTheme.isDarkMode(context) ? Grey.dark : Grey.darker,
+              color: context.colors.onChip,
               size: 20,
               opticalSize: 20,
             ),
@@ -36,7 +36,7 @@ class WaitingTimeCard extends StatelessWidget {
             Text(
               travelTime,
               style: Typo.subheaderHeavy.copyWith(
-                color: AppTheme.isDarkMode(context) ? Grey.dark : Grey.darker,
+                color: context.colors.onChip,
               ),
             ),
           ],

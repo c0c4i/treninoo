@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -41,7 +40,7 @@ class Header extends StatelessWidget {
                     Container(
                       // Circle container
                       decoration: BoxDecoration(
-                        color: Primary.lightest2,
+                        color: context.colors.brandTint,
                         shape: BoxShape.circle,
                       ),
                       padding: EdgeInsets.all(4),
@@ -54,7 +53,7 @@ class Header extends StatelessWidget {
                           icon: Icon(
                             icon,
                             size: 18,
-                            color: Primary.normal,
+                            color: context.colors.brandText,
                           ),
                           constraints: BoxConstraints(),
                           onPressed: onPressed,
@@ -72,7 +71,8 @@ class Header extends StatelessWidget {
             width: 300,
             child: Text(
               description!,
-              style: Typo.subheaderLight.copyWith(color: Grey.dark),
+              style:
+                  Typo.subheaderLight.copyWith(color: context.colors.textMuted),
             ),
           ),
         ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:treninoo/cubit/show_feature.dart';
 import 'package:treninoo/view/pages/favourites_page.dart';
@@ -55,8 +56,11 @@ class _MyStatefulWidgetState extends State<HomePage> {
   void _onItemTapped(int index) {
     setState(() {
       _selectedIndex = index;
-      pageController!.animateToPage(index,
-          duration: Duration(milliseconds: 500), curve: Curves.ease);
+      pageController!.animateToPage(
+        index,
+        duration: Duration(milliseconds: 500),
+        curve: Curves.ease,
+      );
     });
   }
 
@@ -75,39 +79,43 @@ class _MyStatefulWidgetState extends State<HomePage> {
             _onItemTapped(0);
           });
         },
-        child: Icon(
-          Icons.campaign_rounded,
-          color: Colors.white,
-        ),
+        child: Icon(Icons.campaign_rounded),
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        type: BottomNavigationBarType.fixed,
-        items: [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.adjust_rounded),
-            label: 'Treno',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.search_rounded),
-            label: 'Ricerca',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.place_outlined),
-            label: 'Stazione',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.favorite_outline_rounded),
-            label: 'Preferiti',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.tune_outlined),
-            label: 'Generali',
-          ),
-        ],
-        onTap: (index) {
-          _onItemTapped(index);
-        },
+      // A top edge so the bar stands out from the background.
+      bottomNavigationBar: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          border: Border(top: BorderSide(color: context.colors.navBarEdge)),
+        ),
+        child: BottomNavigationBar(
+          currentIndex: _selectedIndex,
+          type: BottomNavigationBarType.fixed,
+          items: [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.adjust_rounded),
+              label: 'Treno',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.search_rounded),
+              label: 'Ricerca',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.place_outlined),
+              label: 'Stazione',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.favorite_outline_rounded),
+              label: 'Preferiti',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.tune_outlined),
+              label: 'Generali',
+            ),
+          ],
+          onTap: (index) {
+            _onItemTapped(index);
+          },
+        ),
       ),
     );
   }

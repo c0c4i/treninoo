@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/components/buttons/back_button.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -20,7 +20,9 @@ class BeautifulAppBar extends StatelessWidget {
           Expanded(
             child: Text(
               title!,
-              style: Typo.headlineHeavy.copyWith(color: Primary.normal),
+              style: Typo.headlineHeavy.copyWith(
+                color: context.colors.brandText,
+              ),
               overflow: TextOverflow.ellipsis,
             ),
           ),

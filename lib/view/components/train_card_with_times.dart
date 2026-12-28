@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:treninoo/bloc/exist/exist.dart';
 import 'package:treninoo/model/SavedTrain.dart';
 import 'package:treninoo/view/components/description/description_footer.dart';
 import 'package:treninoo/view/components/saved_train/pick_action.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -87,7 +87,7 @@ class TrainCardWithTimes extends StatelessWidget {
                       Text(
                         "${savedTrain.trainType} ${savedTrain.trainCode}",
                         style: Typo.subheaderHeavy.copyWith(
-                          color: Primary.normal,
+                          color: context.colors.brandText,
                         ),
                       ),
                       SizedBox(height: kPadding / 2),
@@ -148,7 +148,7 @@ class TrainCardWithTimes extends StatelessWidget {
                   ),
                 ),
                 if (savedTrain.description != null)
-                  DescriptionFooter(description: savedTrain.description)
+                  DescriptionFooter(description: savedTrain.description),
               ],
             ),
           ),

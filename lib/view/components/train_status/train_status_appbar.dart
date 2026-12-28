@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:treninoo/model/SavedTrain.dart';
 import 'package:treninoo/view/components/buttons/back_button.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 
 import '../../../bloc/favourite/favourite.dart';
 import '../../../bloc/favourites/favourites.dart';
@@ -37,7 +37,7 @@ class _TrainAppBarState extends State<TrainAppBar> {
             widget.savedTrain.trainName!,
             style: TextStyle(
               fontSize: 26,
-              color: Primary.normal,
+              color: context.colors.brandText,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -100,7 +100,7 @@ class _TrainAppBarState extends State<TrainAppBar> {
                             ? Icons.favorite_rounded
                             : Icons.favorite_border_rounded,
                         size: 35,
-                        color: Primary.normal,
+                        color: context.colors.brandText,
                       ),
                     ),
                   );

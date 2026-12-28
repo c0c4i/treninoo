@@ -1,9 +1,9 @@
 import 'dart:io';
+import 'package:treninoo/view/style/app_colors.dart';
 
 import 'package:flutter/material.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:treninoo/view/components/buttons/action_button.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
 import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
@@ -83,7 +83,7 @@ class SaveLoginSheet {
                                   : 'La prossima volta entri senza riscrivere '
                                       'la password.',
                               style: Typo.subheaderLight
-                                  .copyWith(color: Grey.dark),
+                                  .copyWith(color: context.colors.textMuted),
                             ),
                           ],
                         ),
@@ -103,15 +103,15 @@ class SaveLoginSheet {
                             child: Icon(
                               Icons.lock_outline,
                               size: 14,
-                              color: Grey.dark,
+                              color: context.colors.textMuted,
                             ),
                           ),
                           SizedBox(width: 6),
                           Flexible(
                             child: Text(
                               'Le credenziali restano solo su questo telefono',
-                              style:
-                                  Typo.captionLight.copyWith(color: Grey.dark),
+                              style: Typo.captionLight
+                                  .copyWith(color: context.colors.textMuted),
                             ),
                           ),
                         ],
@@ -130,13 +130,13 @@ class SaveLoginSheet {
                       width: 34,
                       height: 34,
                       decoration: BoxDecoration(
-                        color: Grey.lighter,
+                        color: context.colors.chip,
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         Icons.close_rounded,
                         size: 20,
-                        color: Grey.darker,
+                        color: context.colors.textSubtle,
                       ),
                     ),
                     padding: EdgeInsets.zero,
@@ -154,8 +154,10 @@ class SaveLoginSheet {
 
 /// Floating bar after the save sheet is closed without saving: the way to
 /// stop being asked. Calls [onNever] when tapped.
-void showLoginNotSavedBar(BuildContext context,
-    {required VoidCallback onNever}) {
+void showLoginNotSavedBar(
+  BuildContext context, {
+  required VoidCallback onNever,
+}) {
   final messenger = ScaffoldMessenger.of(context);
   messenger
     ..hideCurrentSnackBar()
@@ -199,6 +201,7 @@ void showLoginNotSavedBar(BuildContext context,
                 onNever();
               },
               style: TextButton.styleFrom(
+                // On white in both modes, so not context.colors.
                 foregroundColor: Primary.dark,
                 backgroundColor: Colors.white,
                 textStyle: Typo.bodyHeavy,
@@ -239,8 +242,8 @@ Future<T?> _showIconSheet<T>(
               ExcludeSemantics(
                 child: CircleAvatar(
                   radius: 28,
-                  backgroundColor: Primary.lightest2,
-                  child: Icon(icon, color: Primary.normal),
+                  backgroundColor: context.colors.brandTint,
+                  child: Icon(icon, color: context.colors.brandText),
                 ),
               ),
               SizedBox(height: kPadding),
@@ -252,7 +255,8 @@ Future<T?> _showIconSheet<T>(
               SizedBox(height: 4),
               Text(
                 message,
-                style: Typo.subheaderLight.copyWith(color: Grey.dark),
+                style: Typo.subheaderLight
+                    .copyWith(color: context.colors.textMuted),
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: kPadding * 2),
@@ -281,8 +285,8 @@ class RemoveLoginSheet {
           SizedBox(height: kPadding),
           ActionButton(
             title: 'Annulla',
-            backgroundColor: Primary.lightest2,
-            color: Primary.dark,
+            backgroundColor: context.colors.brandTint,
+            color: context.colors.brandTextStrong,
             onPressed: () => Navigator.pop(context, false),
           ),
         ],
@@ -349,7 +353,8 @@ class QuickLoginSheet {
                 Text(
                   'Hai un account salvato in Treninoo. Accedi per avere il '
                   'biglietto nella tua Area Riservata.',
-                  style: Typo.subheaderLight.copyWith(color: Grey.dark),
+                  style: Typo.subheaderLight
+                      .copyWith(color: context.colors.textMuted),
                 ),
                 SizedBox(height: kPadding * 1.5),
                 Container(
@@ -378,7 +383,8 @@ class QuickLoginSheet {
                             SizedBox(height: 4),
                             Text(
                               'Salvato su questo dispositivo',
-                              style: Typo.bodyLight.copyWith(color: Grey.dark),
+                              style: Typo.bodyLight
+                                  .copyWith(color: context.colors.textMuted),
                             ),
                           ],
                         ),
@@ -395,8 +401,8 @@ class QuickLoginSheet {
                 SizedBox(height: kPadding),
                 SheetButton(
                   title: 'Usa un altro account',
-                  backgroundColor: Primary.lightest2,
-                  color: Primary.dark,
+                  backgroundColor: context.colors.brandTint,
+                  color: context.colors.brandTextStrong,
                   onPressed: () => Navigator.pop(context, false),
                 ),
               ],
@@ -432,7 +438,7 @@ class SheetButton extends StatelessWidget {
         onPressed: onPressed,
         style: TextButton.styleFrom(
           foregroundColor: color ?? Colors.white,
-          backgroundColor: backgroundColor ?? Primary.normal,
+          backgroundColor: backgroundColor ?? kPrimaryColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(kRadius),
           ),
@@ -460,8 +466,8 @@ class LoginAvatar extends StatelessWidget {
     return ExcludeSemantics(
       child: CircleAvatar(
         radius: 19,
-        backgroundColor: Primary.lightest1,
-        child: Icon(Icons.person_rounded, color: Primary.normal),
+        backgroundColor: context.colors.brandTintSoft,
+        child: Icon(Icons.person_rounded, color: context.colors.brandText),
       ),
     );
   }

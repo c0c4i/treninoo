@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/accent.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -17,7 +17,7 @@ class TrainOrientationCard extends StatelessWidget {
       ),
       margin: EdgeInsets.only(bottom: kPadding),
       decoration: BoxDecoration(
-        color: Accent.lightest2,
+        color: context.colors.accentTint,
         borderRadius: BorderRadius.circular(kRadius / 1.5),
         // border: Border.all(color: Accent.lighter),
       ),
@@ -25,7 +25,7 @@ class TrainOrientationCard extends StatelessWidget {
         children: [
           Icon(
             Icons.north_east_rounded,
-            color: Accent.normal,
+            color: context.colors.accent,
             size: 22,
           ),
           SizedBox(width: kPadding / 2),
@@ -33,7 +33,7 @@ class TrainOrientationCard extends StatelessWidget {
             child: Text(
               orientation,
               style: Typo.subheaderLight.copyWith(
-                color: Accent.normal,
+                color: context.colors.accent,
               ),
             ),
           ),
