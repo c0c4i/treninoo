@@ -1,10 +1,10 @@
 import 'package:flutter/cupertino.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:treninoo/view/components/buttons/action_button.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'dart:math';
 
-import '../../style/colors/grey.dart';
 import '../../style/typography.dart';
 
 class BeautifulDateTimePickerDialog {
@@ -90,7 +90,7 @@ class _TimePickerContentState extends State<_TimePickerContent> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16), // if you need this
                     side: BorderSide(
-                      color: Grey.light,
+                      color: context.colors.outline,
                       width: 1,
                     ),
                   ),
@@ -113,7 +113,7 @@ class _TimePickerContentState extends State<_TimePickerContent> {
                 onPressed: () {
                   Navigator.pop(context, _selectedDate);
                 },
-              )
+              ),
             ],
           ),
         ),

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:treninoo/bloc/exist/exist.dart';
 import 'package:treninoo/model/SavedTrain.dart';
 import 'package:treninoo/view/components/description/description_footer.dart';
 import 'package:treninoo/view/components/train_card_with_times.dart';
 import 'package:treninoo/view/components/saved_train/pick_action.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -75,7 +75,7 @@ class TrainCard extends StatelessWidget {
                     Text(
                       "${savedTrain.trainType} ${savedTrain.trainCode}",
                       style: Typo.subheaderHeavy.copyWith(
-                        color: Primary.normal,
+                        color: context.colors.brandText,
                       ),
                     ),
                     SizedBox(height: kPadding),
@@ -121,7 +121,7 @@ class TrainCard extends StatelessWidget {
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
-                        )
+                        ),
                       ],
                     ),
                     SizedBox(height: 8),
@@ -129,7 +129,7 @@ class TrainCard extends StatelessWidget {
                       padding: EdgeInsets.only(left: 11),
                       alignment: Alignment.centerLeft,
                       child: Container(
-                        color: Primary.normal,
+                        color: context.colors.brandText,
                         width: 1,
                         height: 8,
                       ),
@@ -150,14 +150,14 @@ class TrainCard extends StatelessWidget {
                             ),
                             overflow: TextOverflow.ellipsis,
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ],
                 ),
               ),
               if (savedTrain.description != null)
-                DescriptionFooter(description: savedTrain.description)
+                DescriptionFooter(description: savedTrain.description),
             ],
           ),
         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -36,7 +37,7 @@ class TrainStatusStaleBar extends StatelessWidget {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(kRadius),
           side: AppTheme.isDarkMode(context)
-              ? BorderSide(color: Colors.white24)
+              ? BorderSide(color: context.colors.divider)
               : BorderSide.none,
         ),
         child: Padding(

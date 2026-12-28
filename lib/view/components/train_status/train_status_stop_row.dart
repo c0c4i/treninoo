@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/model/Stop.dart';
 import 'package:treninoo/view/components/train_status/train_status_stop_station_cell.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
-
-import '../../style/colors/accent.dart';
-import '../../style/colors/grey.dart';
 
 class TrainStatusStopRow extends StatefulWidget {
   const TrainStatusStopRow({
@@ -35,7 +33,7 @@ class _TrainStatusStopRowState extends State<TrainStatusStopRow> {
 
     if (widget.predicted) return predictedColor;
 
-    return Grey.dark;
+    return context.colors.textMuted;
   }
 
   get departureColor {
@@ -47,14 +45,10 @@ class _TrainStatusStopRowState extends State<TrainStatusStopRow> {
 
     if (widget.predicted) return predictedColor;
 
-    return Grey.dark;
+    return context.colors.textMuted;
   }
 
-  get predictedColor {
-    return AppTheme.isDarkMode(context)
-        ? Color.lerp(Accent.normal, Colors.white, 0.4)
-        : Accent.normal;
-  }
+  Color get predictedColor => context.colors.accent;
 
   get binarySemantics {
     if (widget.stop.binary == '-') return null;
@@ -148,7 +142,7 @@ class _TrainStatusStopRowState extends State<TrainStatusStopRow> {
                     widget.stop.plannedArrivalTime?.format(context) ??
                         Stop.emptyTime,
                     style: Typo.subheaderLight.copyWith(
-                      color: Grey.dark,
+                      color: context.colors.textMuted,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -186,7 +180,7 @@ class _TrainStatusStopRowState extends State<TrainStatusStopRow> {
                       widget.stop.plannedDepartureTime?.format(context) ??
                           Stop.emptyTime,
                       style: Typo.subheaderLight.copyWith(
-                        color: Grey.dark,
+                        color: context.colors.textMuted,
                       ),
                       textAlign: TextAlign.center,
                     ),

@@ -1,9 +1,9 @@
 import 'dart:math';
+import 'package:treninoo/view/style/app_colors.dart';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:treninoo/view/components/dialog/trenitalia_login.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
 import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
@@ -73,7 +73,8 @@ class BuyTicketIntroSheet {
                 Text(
                   'Ora puoi acquistarlo direttamente nell’app. Costa come su '
                   'Trenitalia, ma per Treninoo fa una grande differenza.',
-                  style: Typo.subheaderLight.copyWith(color: Grey.dark),
+                  style: Typo.subheaderLight
+                      .copyWith(color: context.colors.textMuted),
                   textAlign: TextAlign.center,
                 ),
                 SizedBox(height: kPadding * 1.5),
@@ -109,7 +110,7 @@ class _TicketHeart extends StatelessWidget {
                   width: 96,
                   height: 64,
                   decoration: BoxDecoration(
-                    color: Primary.normal,
+                    color: kPrimaryColor,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Icon(
@@ -139,7 +140,7 @@ class _TicketHeart extends StatelessWidget {
                 ),
                 child: Icon(
                   Icons.favorite_rounded,
-                  color: Primary.normal,
+                  color: context.colors.brandText,
                   size: 26,
                 ),
               ),
@@ -174,10 +175,10 @@ class BuyTicketBanner extends StatelessWidget {
             ExcludeSemantics(
               child: CircleAvatar(
                 radius: 20,
-                backgroundColor: Primary.lightest2,
+                backgroundColor: context.colors.brandTint,
                 child: Icon(
                   Icons.confirmation_number_outlined,
-                  color: Primary.normal,
+                  color: context.colors.brandText,
                   size: 22,
                 ),
               ),
@@ -197,7 +198,8 @@ class BuyTicketBanner extends StatelessWidget {
                     Text(
                       'Tocca il prezzo verde. Paghi a Trenitalia, stesso '
                       'prezzo.',
-                      style: Typo.bodyLight.copyWith(color: Grey.dark),
+                      style: Typo.bodyLight
+                          .copyWith(color: context.colors.textMuted),
                     ),
                   ],
                 ),
@@ -206,7 +208,11 @@ class BuyTicketBanner extends StatelessWidget {
             IconButton(
               onPressed: onClose,
               tooltip: 'Chiudi',
-              icon: Icon(Icons.close_rounded, color: Grey.dark, size: 20),
+              icon: Icon(
+                Icons.close_rounded,
+                color: context.colors.textMuted,
+                size: 20,
+              ),
             ),
           ],
         ),
@@ -224,7 +230,7 @@ class NewBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       decoration: BoxDecoration(
-        color: Primary.normal,
+        color: kPrimaryColor,
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(

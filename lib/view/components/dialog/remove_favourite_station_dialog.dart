@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/model/SavedStation.dart';
 import 'package:treninoo/view/style/theme.dart';
-import '../../style/colors/grey.dart';
-import '../../style/colors/primary.dart';
 import '../../style/typography.dart';
 import '../buttons/dialog_button.dart';
 
@@ -38,7 +37,8 @@ class RemoveFavouriteStationDialog {
                     SizedBox(height: 4),
                     Text(
                       "${savedStation.station.stationName} sarà rimossa dalle tue stazioni preferite.",
-                      style: Typo.subheaderLight.copyWith(color: Grey.dark),
+                      style: Typo.subheaderLight
+                          .copyWith(color: context.colors.textMuted),
                     ),
                     SizedBox(height: kPadding),
                     Divider(thickness: 1, height: 1),
@@ -56,14 +56,14 @@ class RemoveFavouriteStationDialog {
                           children: [
                             DialogButton(
                               title: "Annulla",
-                              color: Grey.light,
-                              textColor: Grey.darker,
+                              color: context.colors.buttonSecondary,
+                              textColor: context.colors.onButtonSecondary,
                               onPressed: () => Navigator.pop(context, false),
                             ),
                             SizedBox(width: kPadding),
                             DialogButton(
                               title: "Rimuovi",
-                              color: Primary.normal,
+                              color: kPrimaryColor,
                               onPressed: () => Navigator.pop(context, true),
                             ),
                           ],

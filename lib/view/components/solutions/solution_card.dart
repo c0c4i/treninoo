@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/model/Solution.dart';
 import 'package:treninoo/model/TrainInfo.dart';
 import 'package:treninoo/model/TrainSolution.dart';
@@ -6,8 +7,6 @@ import 'package:treninoo/utils/core.dart';
 import 'package:treninoo/view/components/solutions/buy_ticket_intro.dart';
 import 'package:treninoo/view/components/solutions/solution_section.dart';
 import 'package:treninoo/view/pages/buy_ticket_page.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
-import 'package:treninoo/view/style/colors/success.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -48,7 +47,8 @@ class SolutionCard extends StatelessWidget {
   }
 
   Widget price(BuildContext context) {
-    final color = solution.saleable ? Success.dark : Grey.dark;
+    final color =
+        solution.saleable ? context.colors.success : context.colors.textMuted;
     final text = Text(
       "da € ${solution.price!.toStringAsFixed(2)}",
       style: Typo.subheaderHeavy.copyWith(color: color),

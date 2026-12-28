@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'dart:convert';
 import 'dart:math';
 
@@ -16,8 +17,6 @@ import 'package:treninoo/view/components/dialog/trenitalia_login.dart';
 import 'package:treninoo/view/components/solutions/buy_ticket_intro.dart';
 import 'package:treninoo/view/components/toast.dart';
 import 'package:treninoo/view/components/solutions/solution_section.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -456,9 +455,11 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
       // Usually lefrecce changed: the desktop-UA redirect or the results
       // markup the select script relies on.
       if (!_selected && _matchKey != null) {
-        _reportProblem(_switchedToMobile
-            ? 'solution-not-selected'
-            : 'search-results-not-reached');
+        _reportProblem(
+          _switchedToMobile
+              ? 'solution-not-selected'
+              : 'search-results-not-reached',
+        );
       }
       _reveal('20s timeout (selected=$_selected, '
           'switchedToMobile=$_switchedToMobile)');
@@ -954,7 +955,7 @@ class _LoadingView extends StatelessWidget {
           'Ti portiamo alla pagina di acquisto con il viaggio già compilato.',
         ),
     };
-    final muted = Grey.dark;
+    final muted = context.colors.textMuted;
 
     return ColoredBox(
       color: Theme.of(context).scaffoldBackgroundColor,
@@ -970,10 +971,10 @@ class _LoadingView extends StatelessWidget {
                       if (isError)
                         CircleAvatar(
                           radius: 28,
-                          backgroundColor: Primary.lightest2,
+                          backgroundColor: context.colors.brandTint,
                           child: Icon(
                             Icons.priority_high_rounded,
-                            color: Primary.normal,
+                            color: context.colors.brandText,
                           ),
                         )
                       else
@@ -982,8 +983,8 @@ class _LoadingView extends StatelessWidget {
                           height: 44,
                           child: CircularProgressIndicator(
                             strokeWidth: 4,
-                            color: Primary.normal,
-                            backgroundColor: Primary.lightest2,
+                            color: context.colors.brandText,
+                            backgroundColor: context.colors.brandTint,
                           ),
                         ),
                       SizedBox(height: kPadding * 2),
@@ -1012,7 +1013,7 @@ class _LoadingView extends StatelessWidget {
                           margin: EdgeInsets.zero,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(kRadius),
-                            side: BorderSide(color: Grey.light),
+                            side: BorderSide(color: context.colors.outlineSoft),
                           ),
                           child: Column(
                             children: [
@@ -1033,8 +1034,11 @@ class _LoadingView extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.lock_outline_rounded,
-                              size: 15, color: muted),
+                          Icon(
+                            Icons.lock_outline_rounded,
+                            size: 15,
+                            color: muted,
+                          ),
                           SizedBox(width: kPadding / 2),
                           Text(
                             'Il pagamento avviene sul sito Trenitalia',
@@ -1054,8 +1058,8 @@ class _LoadingView extends StatelessWidget {
             if (isError) ...[
               ActionButton(
                 title: 'Apri nel browser',
-                backgroundColor: Primary.lightest2,
-                color: Primary.dark,
+                backgroundColor: context.colors.brandTint,
+                color: context.colors.brandTextStrong,
                 onPressed: onOpenInBrowser,
               ),
               SizedBox(height: kPadding / 1.5),

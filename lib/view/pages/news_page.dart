@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:treninoo/bloc/news/news_bloc.dart';
 import 'package:treninoo/repository/train.dart';
@@ -6,7 +7,6 @@ import 'package:treninoo/view/components/appbar.dart';
 import 'package:treninoo/view/components/news_card.dart';
 import 'package:treninoo/view/components/strike_card.dart';
 import 'package:treninoo/view/components/train_exist/train_handler.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -59,11 +59,11 @@ class _NewsPageState extends State<NewsPage>
                   controller: _tabController,
                   indicator: BoxDecoration(
                     borderRadius: BorderRadius.circular(kRadius),
-                    color: Primary.lightest2,
+                    color: context.colors.brandTint,
                   ),
                   // indicatorPadding: EdgeInsets.all(16),
                   overlayColor: WidgetStateProperty.all(Colors.transparent),
-                  labelColor: Primary.normal,
+                  labelColor: context.colors.brandText,
                   unselectedLabelColor: Theme.of(context).colorScheme.onSurface,
                   tabs: [
                     Tab(
@@ -169,7 +169,8 @@ class _NewsPageState extends State<NewsPage>
                               ],
                             ),
                             style: TextButton.styleFrom(
-                              backgroundColor: Primary.lightest2,
+                              foregroundColor: context.colors.brandText,
+                              backgroundColor: context.colors.brandTint,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(kRadius),
                               ),

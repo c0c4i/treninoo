@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -42,7 +42,8 @@ class DepartureStationsDialog extends StatelessWidget {
           SizedBox(height: 4),
           Text(
             "Qual è la data e la stazione di partenza del tuo treno?",
-            style: Typo.subheaderLight.copyWith(color: Grey.dark),
+            style:
+                Typo.subheaderLight.copyWith(color: context.colors.textMuted),
           ),
         ],
       ),

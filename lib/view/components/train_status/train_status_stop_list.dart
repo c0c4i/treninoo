@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/theme.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:timelines_plus/timelines_plus.dart';
 import 'package:treninoo/model/Stop.dart';
 import 'package:treninoo/view/components/train_status/train_status_stop_row.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 
 class TrainStatusStopList extends StatefulWidget {
   const TrainStatusStopList({
@@ -44,22 +44,22 @@ class _TrainStatusStopListState extends State<TrainStatusStopList> {
           bool confirmed = widget.stops![index].isAtLeastArrived;
           return DotIndicator(
             size: 14,
-            color: confirmed ? Colors.white : Grey.darker,
+            color: confirmed ? Colors.white : context.colors.stopPending,
             border: Border.all(
-              color: confirmed ? Primary.normal : Grey.normal,
+              color: confirmed ? kPrimaryColor : context.colors.track,
               width: 2.5,
             ),
           );
         },
         connectorBuilder: (context, index, connectorType) {
-          Color color = Grey.normal;
+          Color color = context.colors.track;
 
           if (index > widget.stops!.length - 1) {
-            return SolidLineConnector(color: Grey.normal);
+            return SolidLineConnector(color: context.colors.track);
           }
 
           bool confirmed = widget.stops![index + 1].isAtLeastArrived;
-          if (confirmed) color = Primary.normal;
+          if (confirmed) color = kPrimaryColor;
 
           return SolidLineConnector(
             color: color,

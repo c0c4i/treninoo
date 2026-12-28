@@ -1,8 +1,7 @@
 import 'package:adaptive_theme/adaptive_theme.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:treninoo/utils/utils.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -39,7 +38,7 @@ class _ThemePickerState extends State<ThemePicker>
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16), // if you need this
         side: BorderSide(
-          color: Grey.light,
+          color: context.colors.outlineSoft,
           width: 1,
         ),
       ),
@@ -50,10 +49,10 @@ class _ThemePickerState extends State<ThemePicker>
           controller: _tabController,
           indicator: BoxDecoration(
             borderRadius: BorderRadius.circular(kRadius - kPadding / 2),
-            color: Primary.lightest2,
+            color: context.colors.brandTintStrong,
           ),
           overlayColor: WidgetStateProperty.all(Colors.transparent),
-          labelColor: Primary.normal,
+          labelColor: context.colors.onBrandTintStrong,
           unselectedLabelColor: Theme.of(context).colorScheme.onSurface,
           onTap: (index) {
             AdaptiveTheme.of(context).setThemeMode(

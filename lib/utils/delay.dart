@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/colors/ErrorColor.dart';
 import 'package:treninoo/view/style/colors/black.dart';
 import 'package:treninoo/view/style/colors/success.dart';
@@ -7,18 +8,21 @@ import 'package:treninoo/view/style/colors/warning.dart';
 class DelayUtils {
   static Color textColor(int? delay, bool isDark, bool isCancelled) {
     if (isCancelled) return Colors.white;
-    if (delay == null) return isDark ? Success.normal : Success.darker;
-    if (delay <= 0) return isDark ? Success.normal : Success.darker;
-    if (delay <= 15) return isDark ? Warning.normal : Warning.darker;
-    return isDark ? ErrorColor.normal : ErrorColor.darker;
+    if (delay == null || delay <= 0) {
+      return isDark ? AppColors.dark.success : Success.darker;
+    }
+    if (delay <= 15) return isDark ? AppColors.dark.warning : Warning.darker;
+    return isDark ? AppColors.dark.error : ErrorColor.darker;
   }
 
-  static Color color(int? delay, bool isCancelled) {
-    if (isCancelled) return Black.normal;
-    if (delay == null) return Success.lighter;
-    if (delay <= 0) return Success.lighter;
-    if (delay <= 15) return Warning.lighter;
-    return ErrorColor.lighter;
+  static Color color(int? delay, bool isDark, bool isCancelled) {
+    if (isCancelled) return isDark ? AppColors.dark.chip : Black.normal;
+    if (delay == null || delay <= 0) {
+      return isDark ? AppColors.dark.accentTint : Success.lighter;
+    }
+    if (delay <= 15)
+      return isDark ? AppColors.dark.warningTint : Warning.lighter;
+    return isDark ? AppColors.dark.errorTint : ErrorColor.lighter;
   }
 
   static String title(int delay, bool isCancelled) {

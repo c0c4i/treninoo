@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/theme.dart';
 
 class BeautifulBackButton extends StatelessWidget {
@@ -17,12 +17,13 @@ class BeautifulBackButton extends StatelessWidget {
         child: TextButton(
           onPressed: () => Navigator.pop(context),
           child: Center(
-              child: Icon(
-            Icons.arrow_back_ios_rounded,
-            color: Primary.normal,
-          )),
+            child: Icon(
+              Icons.arrow_back_ios_rounded,
+              color: context.colors.brandText,
+            ),
+          ),
           style: TextButton.styleFrom(
-            backgroundColor: Primary.lightest2,
+            backgroundColor: context.colors.brandTint,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(kRadius),
             ),

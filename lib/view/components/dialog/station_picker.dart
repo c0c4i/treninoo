@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:treninoo/view/style/app_colors.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,10 +10,8 @@ import 'package:treninoo/repository/train.dart';
 import 'package:treninoo/view/components/stations/saved_stations_list.dart';
 import 'package:treninoo/view/components/stations/stations_list.dart';
 import 'package:treninoo/view/components/textfield.dart';
-import 'package:treninoo/view/style/colors/black.dart';
 import 'package:treninoo/view/style/theme.dart';
 
-import '../../style/colors/grey.dart';
 import '../../style/typography.dart';
 
 class StationPickerDialog {
@@ -95,7 +94,9 @@ class _StationPickerContentState extends State<StationPickerContent> {
         behavior: HitTestBehavior.translucent,
         child: Padding(
           padding: const EdgeInsets.symmetric(
-              vertical: kPadding * 1.2, horizontal: kPadding * 1.2),
+            vertical: kPadding * 1.2,
+            horizontal: kPadding * 1.2,
+          ),
           child: SizedBox(
             height: MediaQuery.of(context).size.height * 0.86,
             child: Column(
@@ -110,20 +111,20 @@ class _StationPickerContentState extends State<StationPickerContent> {
                       style: Typo.titleHeavy,
                     ),
                     CircleAvatar(
-                      backgroundColor: Grey.lighter,
+                      backgroundColor: context.colors.chip,
                       radius: 18,
                       child: IconButton(
                         padding: EdgeInsets.zero,
                         icon: Icon(
                           Icons.close_rounded,
                           size: 22,
-                          color: Black.normal,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                         constraints: BoxConstraints(),
                         onPressed: () => Navigator.pop(context),
                         splashColor: Colors.transparent,
                         highlightColor: Colors.transparent,
-                        color: Grey.darker,
+                        color: context.colors.textSubtle,
                       ),
                     ),
                   ],

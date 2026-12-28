@@ -1,4 +1,5 @@
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
@@ -8,7 +9,6 @@ import 'package:treninoo/model/News.dart';
 import 'package:treninoo/model/SavedTrain.dart';
 import 'package:treninoo/utils/utils.dart';
 import 'package:treninoo/view/pages/news_pdf_viewer.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -27,7 +27,7 @@ class NewsCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(kRadius),
           border: Border.all(
-            color: Grey.light,
+            color: context.colors.outlineSoft,
             width: 1,
           ),
         ),
