@@ -5,6 +5,7 @@ import 'package:treninoo/bloc/train_status/trainstatus.dart';
 import 'package:treninoo/model/SavedTrain.dart';
 import 'package:treninoo/view/components/buttons/action_button.dart';
 import 'package:treninoo/view/style/typography.dart';
+import 'package:treninoo/view/style/theme.dart';
 
 class TrainStatusNotFound extends StatelessWidget {
   final SavedTrain savedTrain;
@@ -21,7 +22,11 @@ class TrainStatusNotFound extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Image(
-            image: AssetImage('assets/train_not_found.png'),
+            image: AssetImage(
+              AppTheme.isDarkMode(context)
+                  ? 'assets/train_not_found_dark.png'
+                  : 'assets/train_not_found.png',
+            ),
             height: 140,
           ),
           SizedBox(height: 32),
