@@ -14,7 +14,9 @@ class NoFavourites extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Image.asset(
-          'assets/no_favourites.png',
+          AppTheme.isDarkMode(context)
+              ? 'assets/no_favourites_dark.png'
+              : 'assets/no_favourites.png',
           height: 116,
         ),
         SizedBox(height: kPadding),

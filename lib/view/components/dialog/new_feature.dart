@@ -59,7 +59,9 @@ class BeautifulNewFeatureDialog {
                       ),
                     ),
                     child: Image.asset(
-                      "assets/predictive_arrival_example.png",
+                      AppTheme.isDarkMode(context)
+                          ? "assets/predictive_arrival_example_dark.png"
+                          : "assets/predictive_arrival_example.png",
                       fit: BoxFit.cover,
                     ),
                   ),
