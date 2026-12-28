@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/model/TrainInfo.dart';
 import 'package:treninoo/utils/delay.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -33,7 +33,6 @@ class TrainInfoDetails extends StatelessWidget {
   }
 
   get delayDescription => DelayUtils.description(trainInfo.delay);
-  get delayColor => DelayUtils.color(trainInfo.delay, trainInfo.isSuppressed);
 
   @override
   Widget build(BuildContext context) {
@@ -59,26 +58,29 @@ class TrainInfoDetails extends StatelessWidget {
                     ? Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                            if (trainInfo.lastPositionRegister != null)
-                              Text(
-                                trainInfo.lastPositionRegister!,
-                                style: Typo.titleHeavy.copyWith(
-                                  color: Theme.of(context).cardTheme.color,
-                                ),
-                              ),
+                          if (trainInfo.lastPositionRegister != null)
                             Text(
-                              'Ultimo Rilevamento: ${trainInfo.lastTimeRegister != null ? trainInfo.lastTimeRegister!.format(context) : '-'}',
-                              style: Typo.bodyLight.copyWith(
-                                color: Grey.dark,
+                              trainInfo.lastPositionRegister!,
+                              style: Typo.titleHeavy.copyWith(
+                                color: Theme.of(context).cardTheme.color,
                               ),
                             ),
-                          ])
+                          Text(
+                            'Ultimo Rilevamento: ${trainInfo.lastTimeRegister != null ? trainInfo.lastTimeRegister!.format(context) : '-'}',
+                            style: Typo.bodyLight.copyWith(
+                              color: context.colors.textMuted,
+                            ),
+                          ),
+                        ],
+                      )
                     : Semantics(
                         label: "Treno non ancora partito",
                         excludeSemantics: true,
                         child: Text(
                           'Non ancora partito',
-                          style: Typo.titleHeavy.copyWith(color: Colors.black),
+                          style: Typo.titleHeavy.copyWith(
+                            color: Theme.of(context).colorScheme.onSurface,
+                          ),
                         ),
                       ),
               ),
@@ -88,7 +90,11 @@ class TrainInfoDetails extends StatelessWidget {
                   excludeSemantics: true,
                   child: Container(
                     decoration: BoxDecoration(
-                      color: delayColor,
+                      color: DelayUtils.color(
+                        trainInfo.delay,
+                        AppTheme.isDarkMode(context),
+                        trainInfo.isSuppressed,
+                      ),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),

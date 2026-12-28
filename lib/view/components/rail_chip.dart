@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -16,24 +16,11 @@ class RailChip extends StatefulWidget {
 class _RailChipState extends State<RailChip> {
   get railTitle => widget.confirmed ? widget.rail : "provvisorio";
 
-  get railTextColor {
-    if (widget.confirmed) return Colors.blue;
-    return AppTheme.isDarkMode(context)
-        ? Color.lerp(Grey.normal, Colors.white, 0.1)
-        : Grey.darker;
-  }
+  Color get railTextColor =>
+      widget.confirmed ? context.colors.info : context.colors.onChip;
 
-  get railColor {
-    bool isDarkMode = AppTheme.isDarkMode(context);
-
-    if (widget.confirmed) {
-      return Colors.blue.withValues(
-        alpha: isDarkMode ? 0.2 : 0.1,
-      );
-    }
-
-    return isDarkMode ? Grey.lighter : Grey.lighter;
-  }
+  Color get railColor =>
+      widget.confirmed ? context.colors.infoTint : context.colors.chip;
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +48,7 @@ class _RailChipState extends State<RailChip> {
               style: Typo.subheaderHeavy.copyWith(
                 color: railTextColor,
               ),
-            )
+            ),
           ],
         ),
       ),

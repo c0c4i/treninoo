@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/typography.dart';
 
 import '../../style/theme.dart';
@@ -22,7 +22,7 @@ class PickActionRow extends StatelessWidget {
       onTap: onTap,
       leading: Icon(
         icon,
-        color: Primary.normal,
+        color: context.colors.brandText,
       ),
       minLeadingWidth: 24,
       title: Text(

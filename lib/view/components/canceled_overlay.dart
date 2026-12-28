@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/black.dart';
 import 'package:treninoo/view/style/colors/grey.dart';
 
 class CanceledOverlayPainter extends CustomPainter {
@@ -11,12 +10,13 @@ class CanceledOverlayPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     // Background color
     final bgPaint = Paint()
-      ..color = isDarkMode ? Black.lightest2 : Grey.lighter;
+      ..color =
+          isDarkMode ? Colors.white.withValues(alpha: 0.04) : Grey.lighter;
     canvas.drawRect(Offset.zero & size, bgPaint);
 
     // Stripe color
     final stripePaint = Paint()
-      ..color = isDarkMode ? Black.lighter : Grey.light
+      ..color = isDarkMode ? Colors.white.withValues(alpha: 0.08) : Grey.light
       ..strokeWidth = 2;
 
     const gap = 24; // distance between stripes

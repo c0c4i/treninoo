@@ -1,4 +1,5 @@
 import 'dart:core';
+import 'package:treninoo/view/style/app_colors.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -6,7 +7,6 @@ import 'package:treninoo/model/SavedTrain.dart';
 import 'package:treninoo/model/Station.dart';
 import 'package:treninoo/view/components/appbar.dart';
 import 'package:treninoo/view/components/buttons/action_button.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -97,8 +97,8 @@ class _EditDescriptionPageState extends State<EditDescriptionPage> {
                           padding: EdgeInsets.symmetric(vertical: kPadding),
                           child: Text(
                             "Aggiungi una descrizione al treno selezionato",
-                            style:
-                                Typo.subheaderLight.copyWith(color: Grey.dark),
+                            style: Typo.subheaderLight
+                                .copyWith(color: context.colors.textMuted),
                           ),
                         ),
                         TextField(
@@ -124,7 +124,7 @@ class _EditDescriptionPageState extends State<EditDescriptionPage> {
                           onPressed: onRemove,
                         ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ),

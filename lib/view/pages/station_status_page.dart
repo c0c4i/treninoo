@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:treninoo/view/style/app_colors.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,7 +10,6 @@ import 'package:treninoo/model/StationTrain.dart';
 import 'package:treninoo/view/components/appbar.dart';
 import 'package:treninoo/view/components/station_train_card.dart';
 import 'package:treninoo/view/components/train_exist/train_handler.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -37,10 +37,13 @@ class _StationStatusPageState extends State<StationStatusPage>
   void initState() {
     _tabController = TabController(length: 2, vsync: this);
     timer = Timer.periodic(
-        Duration(seconds: 10),
-        (Timer t) => context.read<StationStatusBloc>().add(StationStatusRequest(
+      Duration(seconds: 10),
+      (Timer t) => context.read<StationStatusBloc>().add(
+            StationStatusRequest(
               station: widget.station,
-            )));
+            ),
+          ),
+    );
     super.initState();
   }
 
@@ -79,11 +82,11 @@ class _StationStatusPageState extends State<StationStatusPage>
                     controller: _tabController,
                     indicator: BoxDecoration(
                       borderRadius: BorderRadius.circular(kRadius),
-                      color: Primary.lightest2,
+                      color: context.colors.brandTint,
                     ),
                     // indicatorPadding: EdgeInsets.all(16),
                     overlayColor: WidgetStateProperty.all(Colors.transparent),
-                    labelColor: Primary.normal,
+                    labelColor: context.colors.brandText,
                     unselectedLabelColor:
                         Theme.of(context).colorScheme.onSurface,
                     tabs: [
@@ -130,7 +133,8 @@ class _StationStatusPageState extends State<StationStatusPage>
                                       },
                                     )
                                   : Center(
-                                      child: Text("Nessun treno in partenza")),
+                                      child: Text("Nessun treno in partenza"),
+                                    ),
                               arrivalTrains!.length > 0
                                   ? ListView.builder(
                                       itemCount: arrivalTrains!.length,
@@ -143,7 +147,8 @@ class _StationStatusPageState extends State<StationStatusPage>
                                       },
                                     )
                                   : Center(
-                                      child: Text("Nessun treno in arrivo")),
+                                      child: Text("Nessun treno in arrivo"),
+                                    ),
                             ],
                           ),
                         );
@@ -168,7 +173,8 @@ class _StationStatusPageState extends State<StationStatusPage>
                                       },
                                     )
                                   : Center(
-                                      child: Text("Nessun treno in partenza")),
+                                      child: Text("Nessun treno in partenza"),
+                                    ),
                               arrivalTrains!.length > 0
                                   ? ListView.builder(
                                       itemCount: arrivalTrains!.length,
@@ -181,7 +187,8 @@ class _StationStatusPageState extends State<StationStatusPage>
                                       },
                                     )
                                   : Center(
-                                      child: Text("Nessun treno in arrivo")),
+                                      child: Text("Nessun treno in arrivo"),
+                                    ),
                             ],
                           ),
                         );

@@ -1,4 +1,5 @@
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:treninoo/utils/core.dart';
 import 'package:treninoo/utils/trenitalia_credentials.dart';
@@ -6,8 +7,6 @@ import 'package:treninoo/view/components/appbar.dart';
 import 'package:treninoo/view/components/buttons/menu/menu_button_switch.dart';
 import 'package:treninoo/view/components/dialog/trenitalia_login.dart';
 import 'package:treninoo/view/components/toast.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -117,10 +116,10 @@ class _TrenitaliaAccountPageState extends State<TrenitaliaAccountPage> {
                               ExcludeSemantics(
                                 child: CircleAvatar(
                                   radius: 28,
-                                  backgroundColor: Primary.lightest2,
+                                  backgroundColor: context.colors.brandTint,
                                   child: Icon(
                                     Icons.key_rounded,
-                                    color: Primary.normal,
+                                    color: context.colors.brandText,
                                   ),
                                 ),
                               ),
@@ -135,7 +134,7 @@ class _TrenitaliaAccountPageState extends State<TrenitaliaAccountPage> {
                                 'Quando accedi a Trenitalia per acquistare un '
                                 'biglietto, ti chiederemo se vuoi salvarlo.',
                                 style: Typo.subheaderLight
-                                    .copyWith(color: Grey.dark),
+                                    .copyWith(color: context.colors.textMuted),
                                 textAlign: TextAlign.center,
                               ),
                             ],
@@ -158,14 +157,17 @@ class _TrenitaliaAccountPageState extends State<TrenitaliaAccountPage> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
                                         children: [
-                                          Text(username,
-                                              style: Typo.subheaderHeavy),
+                                          Text(
+                                            username,
+                                            style: Typo.subheaderHeavy,
+                                          ),
                                           if (_savedAt != null)
                                             Text(
                                               'Salvato il '
                                               '${formatDateDDMMYYYY(_savedAt!)}',
-                                              style: Typo.bodyLight
-                                                  .copyWith(color: Grey.dark),
+                                              style: Typo.bodyLight.copyWith(
+                                                color: context.colors.textMuted,
+                                              ),
                                             ),
                                         ],
                                       ),
@@ -173,7 +175,11 @@ class _TrenitaliaAccountPageState extends State<TrenitaliaAccountPage> {
                                   ],
                                 ),
                               ),
-                              Divider(height: 1, thickness: 1, color: Grey.light),
+                              Divider(
+                                height: 1,
+                                thickness: 1,
+                                color: context.colors.outlineSoft,
+                              ),
                               InkWell(
                                 onTap: _forget,
                                 borderRadius: BorderRadius.vertical(
@@ -183,8 +189,9 @@ class _TrenitaliaAccountPageState extends State<TrenitaliaAccountPage> {
                                   padding: const EdgeInsets.all(kPadding),
                                   child: Text(
                                     'Rimuovi account',
-                                    style: Typo.subheaderHeavy
-                                        .copyWith(color: Primary.normal),
+                                    style: Typo.subheaderHeavy.copyWith(
+                                      color: context.colors.brandText,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -207,15 +214,19 @@ class _TrenitaliaAccountPageState extends State<TrenitaliaAccountPage> {
                           padding: const EdgeInsets.all(kPadding),
                           child: Row(
                             children: [
-                              Icon(Icons.lock_outline_rounded,
-                                  size: 16, color: Grey.dark),
+                              Icon(
+                                Icons.lock_outline_rounded,
+                                size: 16,
+                                color: context.colors.textMuted,
+                              ),
                               SizedBox(width: 8),
                               Expanded(
                                 child: Text(
                                   'Username e password restano solo su '
                                   'questo telefono.',
-                                  style: Typo.bodyLight
-                                      .copyWith(color: Grey.dark),
+                                  style: Typo.bodyLight.copyWith(
+                                    color: context.colors.textMuted,
+                                  ),
                                 ),
                               ),
                             ],
@@ -260,7 +271,7 @@ class _Section extends StatelessWidget {
         child: Text(
           title,
           style: Typo.captionHeavy.copyWith(
-            color: Grey.dark,
+            color: context.colors.textMuted,
             letterSpacing: 0.6,
           ),
         ),
@@ -286,7 +297,7 @@ class _Card extends StatelessWidget {
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(kRadius),
-        side: BorderSide(color: Grey.light, width: 1),
+        side: BorderSide(color: context.colors.outlineSoft, width: 1),
       ),
       child: Padding(padding: padding, child: child),
     );

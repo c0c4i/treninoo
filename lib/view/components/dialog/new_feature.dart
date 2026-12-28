@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:treninoo/cubit/predicted_arrival.dart';
 import 'package:treninoo/view/style/theme.dart';
 
 import '../../style/colors/accent.dart';
-import '../../style/colors/grey.dart';
-import '../../style/colors/primary.dart';
 import '../../style/typography.dart';
 import '../buttons/dialog_button.dart';
 
@@ -45,7 +44,8 @@ class BeautifulNewFeatureDialog {
                   SizedBox(height: kPadding / 2),
                   Text(
                     "Permette di vedere automaticamente l’orario reale di arrivo in base al ritardo attuale",
-                    style: Typo.subheaderLight.copyWith(color: Grey.dark),
+                    style: Typo.subheaderLight
+                        .copyWith(color: context.colors.textMuted),
                   ),
                   SizedBox(height: 8, width: double.infinity),
                   Card(
@@ -54,7 +54,7 @@ class BeautifulNewFeatureDialog {
                       borderRadius:
                           BorderRadius.circular(16), // if you need this
                       side: BorderSide(
-                        color: Grey.light,
+                        color: context.colors.outlineSoft,
                         width: 1,
                       ),
                     ),
@@ -68,8 +68,8 @@ class BeautifulNewFeatureDialog {
                     children: [
                       DialogButton(
                         title: "Annulla",
-                        color: Grey.light,
-                        textColor: Grey.darker,
+                        color: context.colors.buttonSecondary,
+                        textColor: context.colors.onButtonSecondary,
                         onPressed: () {
                           context.read<PredictedArrivalCubit>().setValue(false);
                           Navigator.pop(context);
@@ -77,20 +77,20 @@ class BeautifulNewFeatureDialog {
                       ),
                       SizedBox(width: kPadding),
                       DialogButton(
-                          title: "Attiva",
-                          color: Primary.normal,
-                          onPressed: () {
-                            context
-                                .read<PredictedArrivalCubit>()
-                                .setValue(true);
-                            Navigator.pop(context);
-                          }),
+                        title: "Attiva",
+                        color: kPrimaryColor,
+                        onPressed: () {
+                          context.read<PredictedArrivalCubit>().setValue(true);
+                          Navigator.pop(context);
+                        },
+                      ),
                     ],
                   ),
                   SizedBox(height: kPadding),
                   Text(
                     "Potrai disattivare la funzionalità dalle impostazioni",
-                    style: Typo.subheaderLight.copyWith(color: Grey.dark),
+                    style: Typo.subheaderLight
+                        .copyWith(color: context.colors.textMuted),
                   ),
                 ],
               ),

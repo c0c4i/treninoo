@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/model/TrainInfo.dart';
 import 'package:treninoo/utils/core.dart';
 import 'package:treninoo/view/components/solutions/delay_chip.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/typography.dart';
 
 class SolutionSectionHeader extends StatelessWidget {
@@ -85,12 +85,12 @@ class _SolutionHeaderTitleState extends State<_SolutionHeaderTitle> {
     switch (widget.trainType) {
       case 'RE':
       case 'RV':
-        return Color(0xFF3DAE2B);
+        return context.colors.trainGreen;
       case 'EC':
       case 'IC':
-        return Color(0xFF008AD8);
+        return context.colors.trainBlue;
       case 'FR':
-        return Primary.normal;
+        return context.colors.brandText;
       default:
         return Theme.of(context).colorScheme.onSurface;
     }

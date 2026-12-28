@@ -1,4 +1,5 @@
 import 'package:treninoo/view/components/toast.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'dart:core';
 
 import 'package:flutter/material.dart';
@@ -6,7 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:treninoo/view/components/appbar.dart';
 import 'package:treninoo/view/components/buttons/action_button.dart';
 import 'package:treninoo/view/components/textfield.dart';
-import 'package:treninoo/view/style/colors/grey.dart';
 import 'package:treninoo/view/style/theme.dart';
 import 'package:treninoo/view/style/typography.dart';
 
@@ -79,8 +79,9 @@ class _SendFeedbackPageState extends State<SendFeedbackPage> {
                           padding: EdgeInsets.symmetric(vertical: kPadding),
                           child: Text(
                             "Parlaci dei problemi o suggerisci nuove funzionalità che ti piacerebbe avere in futuro",
-                            style:
-                                Typo.subheaderLight.copyWith(color: Grey.dark),
+                            style: Typo.subheaderLight.copyWith(
+                              color: context.colors.textMuted,
+                            ),
                           ),
                         ),
                         TextField(
@@ -95,7 +96,9 @@ class _SendFeedbackPageState extends State<SendFeedbackPage> {
                         SizedBox(height: kPadding),
                         Text(
                           "Inserisci la tua email (opzionale) se vuoi essere ricontattato",
-                          style: Typo.bodyLight.copyWith(color: Grey.dark),
+                          style: Typo.bodyLight.copyWith(
+                            color: context.colors.textMuted,
+                          ),
                         ),
                         SizedBox(height: kPadding / 2),
                         BeautifulTextField(
@@ -111,7 +114,7 @@ class _SendFeedbackPageState extends State<SendFeedbackPage> {
                               is SendFeedbackLoading,
                         ),
                       ],
-                    )
+                    ),
                   ],
                 ),
               ),

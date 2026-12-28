@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 
 class HorizontalHourSelector extends StatefulWidget {
   final DateTime initialDate;
@@ -67,7 +67,7 @@ class _HorizontalHourSelectorState extends State<HorizontalHourSelector> {
             fontSize: 18,
             fontWeight: isCentered ? FontWeight.bold : FontWeight.normal,
             color: isCentered
-                ? Primary.normal
+                ? context.colors.brandText
                 : Theme.of(context).colorScheme.onSurface,
           ),
         ),
@@ -101,7 +101,7 @@ class _HorizontalHourSelectorState extends State<HorizontalHourSelector> {
             width: itemWidth,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(12),
-              color: Primary.lightest2,
+              color: context.colors.brandTint,
             ),
           ),
         ),

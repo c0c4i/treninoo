@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import 'package:treninoo/view/components/buttons/action_button.dart';
 import 'package:treninoo/view/components/solutions/horizontal_hour_selector.dart';
@@ -69,7 +70,7 @@ class _TimePickerContentState extends State<_TimePickerContent> {
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16), // if you need this
-                    side: BorderSide(color: Grey.light, width: 1),
+                    side: BorderSide(color: context.colors.outline, width: 1),
                   ),
                   child: SfDateRangePicker(
                     todayHighlightColor: Grey.normal,
@@ -77,7 +78,9 @@ class _TimePickerContentState extends State<_TimePickerContent> {
                         DateRangePickerNavigationDirection.vertical,
                     selectionMode: DateRangePickerSelectionMode.single,
                     monthViewSettings: const DateRangePickerMonthViewSettings(
-                        enableSwipeSelection: false, firstDayOfWeek: 1),
+                      enableSwipeSelection: false,
+                      firstDayOfWeek: 1,
+                    ),
                     showNavigationArrow: true,
                     navigationMode: DateRangePickerNavigationMode.snap,
                     onSelectionChanged: (args) {
@@ -95,7 +98,7 @@ class _TimePickerContentState extends State<_TimePickerContent> {
                   elevation: 0,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16), // if you need this
-                    side: BorderSide(color: Grey.light, width: 1),
+                    side: BorderSide(color: context.colors.outline, width: 1),
                   ),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: kPadding / 2),
@@ -121,7 +124,7 @@ class _TimePickerContentState extends State<_TimePickerContent> {
                 onPressed: () {
                   Navigator.pop(context, _selectedDate);
                 },
-              )
+              ),
             ],
           ),
         ),

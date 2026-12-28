@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/view/style/theme.dart';
 
-import '../../style/colors/grey.dart';
 import '../../style/typography.dart';
 
 class NoFavourites extends StatelessWidget {
@@ -29,13 +29,15 @@ class NoFavourites extends StatelessWidget {
           children: [
             Text(
               "Salva i tuoi treni preferiti cliccando l’icona",
-              style: Typo.subheaderLight.copyWith(color: Grey.dark),
+              style: Typo.subheaderLight.copyWith(
+                color: context.colors.textMuted,
+              ),
               textAlign: TextAlign.center,
             ),
             SizedBox(width: 2),
             Icon(
               Icons.favorite_border_rounded,
-              color: Grey.dark,
+              color: context.colors.textMuted,
               size: 16,
             ),
           ],

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:treninoo/view/style/app_colors.dart';
 import 'package:treninoo/repository/train.dart';
 import 'package:treninoo/view/components/beautiful_card.dart';
-import 'package:treninoo/view/style/colors/primary.dart';
 import 'package:treninoo/view/style/theme.dart';
 import '../../style/typography.dart';
 
@@ -55,7 +55,7 @@ class TrainTypeDialog {
                                 trailing: type == initialType
                                     ? Icon(
                                         Icons.check_rounded,
-                                        color: Primary.normal,
+                                        color: context.colors.brandText,
                                       )
                                     : null,
                                 onTap: () {
@@ -65,7 +65,7 @@ class TrainTypeDialog {
                               if (type != TrainType.values.last)
                                 const Divider(thickness: 1, height: 1),
                             ],
-                          )
+                          ),
                       ],
                     ),
                   ),
