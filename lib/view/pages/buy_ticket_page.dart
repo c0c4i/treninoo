@@ -356,6 +356,19 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
     FirebaseCrashlytics.instance.log('BuyTicket +${_elapsed}s $event');
   }
 
+  String? _purchase;
+
+  // After payment lefrecce lands on #/thank-you/<purchase id>. Counted once
+  // per purchase; the id stays here, never in analytics.
+  void _checkPurchase(String? url) {
+    if (url == null || !_isLefrecce(url)) return;
+    final page = Uri.parse(url).fragment;
+    if (!page.startsWith('/thank-you/') || page == _purchase) return;
+    _purchase = page;
+    _trace('purchase completed');
+    logEvent('buy_success');
+  }
+
   // Once per reason per page, so a stuck page doesn't flood Crashlytics.
   final _reported = <String>{};
 
@@ -787,6 +800,7 @@ class _BuyTicketPageState extends State<BuyTicketPage> {
           onUrlChange: (change) async {
             final current = change.url;
             _log('url change: $current');
+            _checkPurchase(current);
             if (_switchedToMobile || current == null) return;
             if (!current.contains('#/search-results')) return;
             _switchedToMobile = true;
